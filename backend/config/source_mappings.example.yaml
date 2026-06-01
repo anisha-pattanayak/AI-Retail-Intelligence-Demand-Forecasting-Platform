@@ -1,0 +1,65 @@
+# Copy this file to backend/config/source_mappings.yaml and edit it for a company database.
+# The platform reads company data through a canonical retail warehouse shape.
+
+source:
+  name: company_retail_database
+  database_type: postgresql
+  timezone: Asia/Kolkata
+
+tables:
+  sales_fact:
+    source_table: public.order_items
+    columns:
+      transaction_id: order_id
+      transaction_date: order_created_at
+      product_id: sku_id
+      location_id: store_id
+      customer_id: customer_id
+      units_sold: quantity
+      unit_price: item_price
+      discount_amount: discount
+      revenue: net_sales
+      profit: gross_profit
+      returns: return_quantity
+      promotion_flag: is_promotion
+
+  inventory_fact:
+    source_table: public.inventory_snapshot
+    columns:
+      snapshot_date: snapshot_date
+      product_id: sku_id
+      location_id: store_id
+      current_stock: on_hand_qty
+      reserved_stock: reserved_qty
+      lead_time_days: supplier_lead_time_days
+      safety_stock: safety_stock_qty
+
+  product_dim:
+    source_table: public.products
+    columns:
+      product_id: sku_id
+      product_name: product_name
+      category: category_name
+      brand: brand_name
+      supplier_id: supplier_id
+
+  location_dim:
+    source_table: public.stores
+    columns:
+      location_id: store_id
+      store_name: store_name
+      region: region_name
+      city: city
+      country: country
+
+  customer_fact:
+    source_table: public.customers
+    columns:
+      customer_id: customer_id
+      region: region_name
+      segment: segment
+      orders_90d: orders_last_90_days
+      days_since_last_order: days_since_last_order
+      return_rate: return_rate
+      lifetime_value: lifetime_value
+

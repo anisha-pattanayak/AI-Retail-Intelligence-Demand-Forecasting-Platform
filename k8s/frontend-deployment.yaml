@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retail-intelligence-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: retail-intelligence-frontend
+  template:
+    metadata:
+      labels:
+        app: retail-intelligence-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: retail-intelligence-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NEXT_PUBLIC_API_URL
+              value: http://retail-intelligence-backend:8000/api/v1
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 8
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: retail-intelligence-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: retail-intelligence-frontend
+  ports:
+    - port: 80
+      targetPort: 3000

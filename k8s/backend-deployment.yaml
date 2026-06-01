@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retail-intelligence-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: retail-intelligence-backend
+  template:
+    metadata:
+      labels:
+        app: retail-intelligence-backend
+    spec:
+      containers:
+        - name: backend
+          image: retail-intelligence-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_ENV
+              value: production
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: retail-intelligence-secrets
+                  key: jwt-secret
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: retail-intelligence-backend
+spec:
+  selector:
+    app: retail-intelligence-backend
+  ports:
+    - port: 8000
+      targetPort: 8000

@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #071013;
+  --foreground: #f8fbf7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  text-rendering: geometricPrecision;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.recharts-wrapper * {
+  outline: none;
+}
+
+.recharts-default-legend {
+  color: rgba(248, 251, 247, 0.72);
+}
+
+.recharts-legend-item-text {
+  color: rgba(248, 251, 247, 0.72) !important;
+}
+
+::selection {
+  background: rgba(24, 198, 184, 0.32);
+  color: #ffffff;
+}
+
+@media (max-width: 420px) {
+  .hide-tight {
+    display: none;
+  }
+}
